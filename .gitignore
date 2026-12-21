@@ -4,3 +4,5 @@
 *.key
 secrets*
 node_modules/
+engine/sim/target/
+build/

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLIVER preview</title>
+<meta name="claude:search" content="SLIVER is an original browser game for practicing dodging skillshots: you play a small lane creep at one HP and must avoid projectiles thrown by hooded Harvesters so you don't get last-hit. It has a survival mode, element and single-projectile drills, unlockable creatures earned through dodge achievements, and a results screen that ranks which projectiles you dodge worst. Settings cover aim indicators, key rebinding, Flash cooldown, volume and reduced motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="Game arena"></canvas>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <!-- HUD (DOM over the canvas) -->
+  <div id="hud" class="hidden" aria-live="off">
+    <div class="hud-top">
+      <div class="hud-block hud-score"><div class="lbl">Score</div><div class="val" id="hScore">0</div></div>
+      <div class="hud-block hud-mult"><div class="mult" id="hMult">x1.00</div><div class="streak"><span id="hStreak">0</span> streak</div></div>
+      <div class="hud-center">
+        <div class="hud-time" id="hTime">0:00.0</div>
+        <div class="hud-mode" id="hMode">Survival</div>
+      </div>
+      <div class="hud-block hud-lives"><div class="lbl">Your wave</div><div class="lives" id="hLives"></div></div>
+    </div>
+    <div class="hud-bottom">
+      <div class="flash" id="hFlash" title="Flash">
+        <svg viewBox="0 0 40 40" class="flash-ring"><circle cx="20" cy="20" r="17" class="track"/><circle cx="20" cy="20" r="17" class="fill" id="hFlashArc"/></svg>
+        <div class="flash-key" id="hFlashKey">D</div>
+        <div class="flash-cd" id="hFlashCd"></div>
+      </div>
+      <div class="hud-tags">
+        <span class="tag assisted hidden" id="hAssisted" title="Aim indicators are on">assisted</span>
+        <span class="tag" id="hCreature">Rustclaw</span>
+      </div>
+      <button class="hud-pause" id="hPauseBtn" aria-label="Pause">II</button>
+    </div>
+    <div class="popups" id="hPopups"></div>
+  </div>
+
+  <!-- Title -->
+  <section class="screen" id="sTitle">
+    <div class="title-wrap">
+      <div class="logo big">SLIV<b>E</b>R</div>
+      <div class="tagline"><span class="hpdemo"></span>One HP. Three creeps. Don't get last-hit.</div>
+      <button class="press" id="tStart">Click or press any key</button>
+    </div>
+    <div class="title-foot">An original skillshot-dodge trainer · speed and width values researched from public game data</div>
+  </section>
+
+  <!-- Main menu -->
+  <section class="screen hidden" id="sMenu">
+    <div class="menu-grid">
+      <div class="menu-left">
+        <div class="logo">SLIV<b>E</b>R</div>
+        <div class="tagline small"><span class="hpdemo"></span>Don't get last-hit.</div>
+        <nav class="menu" aria-label="Main menu">
+          <button class="mbtn primary" data-go="play" id="mPlay"><span class="k">01</span>Play Survival<small id="mPlaySub">Endless waves. 3 creeps. Climb the multiplier.</small></button>
+          <div class="modes" id="mModes" role="radiogroup" aria-label="Survival difficulty"></div>
+          <button class="mbtn" data-go="drill" id="mDrill"><span class="k">02</span>Drill<small>Pick an element or a single projectile.</small></button>
+          <button class="mbtn" data-go="creatures" id="mCreatures"><span class="k">03</span>Creatures<small id="mCreaturesSub">1 / 4 unlocked</small></button>
+          <button class="mbtn" data-go="achievements" id="mAch"><span class="k">04</span>Achievements<small id="mAchSub"></small></button>
+          <button class="mbtn" data-go="settings" id="mSettings"><span class="k">05</span>Settings<small>Aim assist, keys, Flash, sound.</small></button>
+        </nav>
+        <button class="acct" id="acct" data-st="local" aria-label="Account and cloud save"><span class="acct-av" id="acctAv"></span><span class="acct-t" id="acctT">Guest</span><span class="acct-s" id="acctS">Saved on this device</span></button>
+      </div>
+      <div class="menu-right">
+        <div class="showcase" id="showcase">
+          <canvas class="preview" id="showCv"></canvas>
+          <div class="show-meta">
+            <div class="eyebrow">Your creep</div>
+            <div class="name" id="showName">Rust<span>claw</span></div>
+            <div class="desc" id="showDesc"></div>
+          </div>
+        </div>
+        <div class="bests" id="menuBests"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drill -->
+  <section class="screen hidden" id="sDrill">
+    <header class="sc-head"><button class="back" data-back>‹ Back</button><h2>Drill</h2><p class="sc-sub">Drill dodges count toward achievements.</p></header>
+    <div class="tabs" id="drillTabs" role="tablist"></div>
+    <div class="drill-body">
+      <div class="drill-elemental" id="drillElemental"></div>
+      <div class="shot-grid" id="shotGrid"></div>
+    </div>
+    <footer class="sc-foot">
+      <div class="drill-count" id="drillCount">0 selected</div>
+      <label class="drill-diff" title="How well Harvesters predict your movement: low = aim where you are, high = lead where you're going">Caster aim <input type="range" id="drillDiff" min="0" max="100" step="5" value="50" aria-label="Caster aim difficulty"><output id="drillDiffOut">50</output><span class="dmult" id="drillMult" title="Achievement points per dodge at this caster aim">×1.5 pts</span></label>
+      <button class="btn ghost" id="drillClear">Clear</button>
+      <button class="btn primary" id="drillStart" disabled>Start drill</button>
+    </footer>
+  </section>
+
+  <!-- Creatures -->
+  <section class="screen hidden" id="sCreatures">
+    <header class="sc-head"><button class="back" data-back>‹ Back</button><h2>Creatures</h2><p class="sc-sub">Dodge elemental projectiles to unlock new creeps.</p></header>
+    <div class="cre-grid" id="creGrid"></div>
+  </section>
+
+  <!-- Achievements -->
+  <section class="screen hidden" id="sAch">
+    <header class="sc-head"><button class="back" data-back>‹ Back</button><h2>Achievements</h2><p class="sc-sub">Every dodge pass earns points: Survival Beginner ×1, Normal ×1.5, Pro ×2.5. Drills by caster aim.</p></header>
+    <div class="ach-list" id="achList"></div>
+  </section>
+
+  <!-- Settings -->
+  <section class="screen hidden" id="sSettings">
+    <header class="sc-head"><button class="back" data-back>‹ Back</button><h2>Settings</h2><p class="sc-sub">Saved on this device.</p></header>
+    <div class="set-grid">
+      <div class="set-card">
+        <h3>Aim indicator</h3>
+        <div class="seg" id="setIndicator" role="radiogroup" aria-label="Aim indicator">
+          <button data-v="off" role="radio">Off</button><button data-v="windup" role="radio">Wind-up</button><button data-v="always" role="radio">Always</button>
+        </div>
+        <p class="hint">Shows where a Harvester is aiming. Anything other than Off marks your run as <span class="tag assisted">assisted</span>.</p>
+      </div>
+      <div class="set-card">
+        <h3>Keybinds</h3>
+        <div class="binds" id="setBinds"></div>
+        <p class="hint">Right-click to move (Ctrl+click on a Mac trackpad). Click a key, then press the new one. Esc cancels.</p>
+      </div>
+      <div class="set-card">
+        <h3>Flash cooldown <output id="setFlashOut">300 s</output></h3>
+        <input type="range" id="setFlash" min="5" max="300" step="5" value="300" aria-label="Flash cooldown in seconds">
+        <div class="presets"><button data-cd="5">5s</button><button data-cd="15">15s</button><button data-cd="60">60s</button><button data-cd="300">300s (real)</button></div>
+      </div>
+      <div class="set-card">
+        <h3>Volume <output id="setVolOut">70%</output></h3>
+        <input type="range" id="setVol" min="0" max="100" step="1" value="70" aria-label="Volume">
+        <h3 class="mt">Reduced motion</h3>
+        <label class="switch"><input type="checkbox" id="setRM"><span></span>Calmer menus and fewer screen effects</label>
+        <label class="switch"><input type="checkbox" id="setRings"><span></span>Range rings around your creep, every 100 units (R toggles in-game)</label>
+        <h3>Click to move</h3>
+        <div class="seg" id="setLeft" role="radiogroup" aria-label="Click to move">
+          <button data-v="auto" role="radio">Auto</button><button data-v="on" role="radio">Any click</button><button data-v="off" role="radio">Right-click only</button>
+        </div>
+        <p class="hint" id="setLeftHint">Auto: right-click moves with a mouse; on a trackpad, any click moves. Swipe two fingers once to let the game detect your trackpad.</p>
+      </div>
+      <div class="set-card danger">
+        <h3>Save data</h3>
+        <p class="hint" id="setSaveInfo"></p>
+        <button class="btn ghost" id="setReset">Reset progress…</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Account / cloud save -->
+  <section class="screen hidden" id="sAccount">
+    <header class="sc-head"><button class="back" data-back>‹ Back</button><h2>Account</h2><p class="sc-sub" id="accSub">Sign in to keep your progress on every device.</p></header>
+    <div class="acc-grid">
+      <div class="set-card" id="accOut">
+        <h3>Sign in to sync</h3>
+        <p class="hint">Your guest progress on this device comes with you when you sign in. Nothing is lost.</p>
+        <button class="btn primary acc-google hidden" id="accGoogle"><span class="g">G</span>Continue with Google</button>
+        <h3 class="mt" id="accEmailH">Get a sign-in link by email</h3>
+        <form class="acc-email" id="accForm"><input type="email" id="accEmail" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required><button class="btn" id="accSend" type="submit">Email me a link</button></form>
+        <p class="hint" id="accMsg"></p>
+      </div>
+      <div class="set-card hidden" id="accIn">
+        <h3>Signed in</h3>
+        <div class="acc-who"><span class="acct-av big" id="accAv"></span><div><div class="acc-name" id="accName"></div><div class="hint" id="accState"></div></div></div>
+        <button class="btn ghost" id="accSignOut">Sign out</button>
+        <p class="hint">Signing out keeps your progress on this device as well.</p>
+      </div>
+      <div class="set-card hidden" id="accOff">
+        <h3>Cloud save is off</h3>
+        <p class="hint">This copy of SLIVER saves your progress in this browser only. Cloud sync turns on once the site is connected to its save server.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="screen hidden" id="sResults">
+    <div class="res-wrap">
+      <div class="res-head">
+        <div class="res-title" id="rTitle">Last-hit!</div>
+        <div class="res-sub" id="rSub">Survival · Rustclaw</div>
+      </div>
+      <div class="res-stats">
+        <div class="stat"><div class="lbl">Score</div><div class="val" id="rScore">0</div><div class="newbest hidden" id="rNew">New best!</div></div>
+        <div class="stat"><div class="lbl">Time</div><div class="val" id="rTime">0:00</div></div>
+        <div class="stat"><div class="lbl">Best</div><div class="val" id="rBest">0</div></div>
+        <div class="stat"><div class="lbl">Dodge rate</div><div class="val" id="rRate">0%</div></div>
+      </div>
+      <div class="res-table-wrap">
+        <div class="res-table-head"><h3>Your weakest skillshots first</h3><span class="hint">sorted by dodge rate</span></div>
+        <table class="res-table" id="rTable">
+          <thead><tr><th>Projectile</th><th>Fired</th><th>Dodged</th><th>Hit</th><th>Rate</th><th>Avg gap</th><th>Near</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="res-actions">
+        <button class="btn ghost" id="rMenu">Main menu</button>
+        <button class="btn ghost hidden" id="rDrillWorst">Drill weakest</button>
+        <button class="btn primary" id="rAgain">Play again</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pause -->
+  <section class="screen modal hidden" id="sPause">
+    <div class="pause-card">
+      <div class="logo mid">PAUSED</div>
+      <button class="btn primary" id="pResume">Resume</button>
+      <button class="btn ghost" id="pRestart">Restart</button>
+      <button class="btn ghost" id="pSettings">Settings</button>
+      <button class="btn ghost" id="pQuit">End run</button>
+      <div class="hint">Esc to resume</div>
+    </div>
+  </section>
+
+  <!-- Confirm -->
+  <section class="screen modal hidden" id="sConfirm">
+    <div class="pause-card">
+      <div class="logo mid" id="cTitle">Sure?</div>
+      <p class="hint" id="cText"></p>
+      <button class="btn danger" id="cYes">Yes</button>
+      <button class="btn ghost" id="cNo">Cancel</button>
+    </div>
+  </section>
+
+  <!-- Shown instead of the game on phones/tablets, or when the browser can't run WebAssembly -->
+  <section class="screen hidden" id="sDesktopOnly" role="alert">
+    <div class="logo">SLIV<b>E</b>R</div>
+    <div class="msg" id="doMsg">SLIVER is a desktop game. Open it on a computer with a mouse.</div>
+    <p class="hint" id="doHint">It plays in Chrome, Edge, Firefox and Safari. You move with right-click, so you need a mouse or trackpad.</p>
+  </section>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</div>
+<!-- @wasm -->
+<script src="data.js"></script>
+<script src="creatures.js"></script>
+<script src="game.js"></script>
+<script src="stub-game.js"></script>
+<!-- @config -->
+<script src="cloud.js"></script>
+<script src="ui.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>

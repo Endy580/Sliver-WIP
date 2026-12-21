@@ -1,0 +1,18 @@
+[package]
+name = "sliver-sim"
+version = "0.8.0"
+edition = "2024"
+description = "SLIVER movement and collision simulation, compiled to an import-free wasm module."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+codegen-units = 1
+strip = "debuginfo"
+
+[profile.dev]
+panic = "abort"

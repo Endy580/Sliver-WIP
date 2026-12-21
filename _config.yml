@@ -1,0 +1,3 @@
+# GitHub Pages: publish only the built game at the repo root, never the source folders.
+exclude: [engine, java, data, tests, tools, web, docs, build.sh, README.md, CHANGELOG.md, Cargo.lock]
+include: []

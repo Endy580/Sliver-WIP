@@ -1,0 +1,5 @@
+id,name,unlocks,match,count,desc
+grounded,Grounded,voltbug,element:electric,5000,Dodge 5000 electric projectiles
+fireproof,Fireproof,cinderpup,element:fire,6000,Dodge 6000 fire projectiles
+cold_feet,Cold Feet,frostfang,element:ice,7500,Dodge 7500 ice projectiles
+physical,Physical,badge:physical,ids:grapple_fist|boomer_blades,10000,Dodge 10000 Grapple Fist and Boomer Blades passes (throw and return both count)

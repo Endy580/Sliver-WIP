@@ -1,0 +1,24 @@
+id,name,kind,speed,speedMax,width,range,cast,delay,radius,tier,element,source,url,extra
+umbral_snare,Umbral Snare,line,1200,1200,140,1300,0.25,0,0,1,electric,Morgana Q (Dark Binding),https://wiki.leagueoflegends.com/en-us/Template:Data_Morgana/Dark_Binding,
+grapple_fist,Grapple Fist,line,1800,1800,140,1115,0.25,0,0,2,physical,Blitzcrank Q (Rocket Grab),https://wiki.leagueoflegends.com/en-us/Template:Data_Blitzcrank/Rocket_Grab,
+reaper_hook,Reaper Hook,line,1900,1900,140,1100,0.5,0,0,1,physical,Thresh Q (Death Sentence),https://wiki.leagueoflegends.com/en-us/Template:Data_Thresh/Death_Sentence,
+arcane_dart,Arcane Dart,line,2000,2000,120,1200,0.25,0,0,2,electric,Ezreal Q (Mystic Shot),https://wiki.leagueoflegends.com/en-us/Ezreal,
+hunter_spear,Hunter Spear,line,1300,1300,80,1500,0.25,0,0,1,physical,Nidalee Q (Javelin Toss),https://wiki.leagueoflegends.com/en-us/Template:Data_Nidalee/Javelin_Toss,
+static_lance,Static Lance,line,3300,3300,120,1500,0.6,0,0,1,electric,Jinx W (Zap!),https://wiki.leagueoflegends.com/en-us/Template:Data_Jinx/Zap!,
+lure_orb,Lure Orb,line,1550,1550,120,1000,0.25,0,0,2,fire,Ahri E (Charm),https://wiki.leagueoflegends.com/en-us/Template:Data_Ahri/Charm,
+ember_bolt,Ember Bolt,line,1600,1600,120,1100,0.25,0,0,2,fire,Brand Q (Sear),https://wiki.leagueoflegends.com/en-us/Template:Data_Brand/Sear,
+wrap_toss,Wrap Toss,line,2000,2000,160,1100,0.25,0,0,2,physical,Amumu Q (Bandage Toss),https://wiki.leagueoflegends.com/en-us/Template:Data_Amumu/Bandage_Toss,
+shock_sphere,Shock Sphere,line,1400,1400,120,1125,0.25,0,0,1,electric,Xerath E (Shocking Orb),https://wiki.leagueoflegends.com/en-us/Template:Data_Xerath/Shocking_Orb,
+thunder_star,Thunder Star,line,1700,1700,100,1050,0.175,0,0,2,electric,Kennen Q (Thundering Shuriken),https://wiki.leagueoflegends.com/en-us/Template:Data_Kennen/Thundering_Shuriken,
+glacier_orb,Glacier Orb,line,950,950,220,1100,0.25,0,0,1,ice,Anivia Q (Flash Frost),https://wiki.leagueoflegends.com/en-us/Template:Data_Anivia/Flash_Frost,
+rime_spike,Rime Spike,line,2200,2200,150,825,0.25,0,0,3,ice,Lissandra Q (Ice Shard),https://wiki.leagueoflegends.com/en-us/Template:Data_Lissandra/Ice_Shard,
+permafrost_bolt,Permafrost Bolt,line,1600,1600,240,1300,0.25,0,0,2,ice,Sejuani R (Glacial Prison),https://wiki.leagueoflegends.com/en-us/Template:Data_Sejuani/Glacial_Prison,
+frost_comet,Frost Comet,global,1500,2100,260,3200,0.25,0,0,3,ice,Ashe R (Enchanted Crystal Arrow),https://wiki.leagueoflegends.com/en-us/Template:Data_Ashe/Enchanted_Crystal_Arrow,
+sky_barrage,Sky Barrage,global,2000,2000,320,3200,1,0,0,2,electric,Ezreal R (Trueshot Barrage),https://wiki.leagueoflegends.com/en-us/Template:Data_Ezreal/Trueshot_Barrage,offscreen=1
+mirage_orb,Mirage Orb,return,1550,1550,200,900,0.25,0,0,3,fire,Ahri Q (Orb of Deception),https://wiki.leagueoflegends.com/en-us/Template:Data_Ahri/Orb_of_Deception,ret_v0=60;ret_accel=3600;ret_max=2600;est=ret_accel
+boomer_blades,Boomer Blades,return,2000,2000,320,0,0.5,0,0,3,physical,Draven R (Whirling Death),https://wiki.leagueoflegends.com/en-us/Template:Data_Draven/Whirling_Death,offscreen=1;ret_v0=0;ret_accel=3000;ret_max=2000;overshoot=700;est=ret_accel|overshoot
+solar_beam,Solar Beam,beam,0,0,200,3400,1,0,0,2,fire,Lux R (Final Spark),https://wiki.leagueoflegends.com/en-us/Template:Data_Lux/Final_Spark,
+storm_eye,Storm Eye,circle,0,0,0,1000,0.25,0.528,275,5,electric,Xerath W (Eye of Destruction),https://wiki.leagueoflegends.com/en-us/Template:Data_Xerath/Eye_of_Destruction,
+starfall_volley,Starfall Volley,circle,0,0,0,5000,0,0.627,200,5,electric,Xerath R (Rite of the Arcane),https://wiki.leagueoflegends.com/en-us/Template:Data_Xerath/Rite_of_the_Arcane,volley=4;interval=0.627
+pyre_pillar,Pyre Pillar,circle,0,0,0,900,0.25,0.627,260,5,fire,Brand W (Pillar of Flame),https://wiki.leagueoflegends.com/en-us/Template:Data_Brand/Pillar_of_Flame,
+hex_cage,Hex Cage,ring,0,0,0,725,0.25,0.5,390,2,electric,Veigar E (Event Horizon),https://wiki.leagueoflegends.com/en-us/Template:Data_Veigar/Event_Horizon,band=40;duration=3;est=band

@@ -1,0 +1,13 @@
+{
+  "name": "sliver",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "./build.sh",
+    "test": "tests/run.sh"
+  },
+  "devDependencies": {
+    "puppeteer-core": "24.x"
+  }
+}
