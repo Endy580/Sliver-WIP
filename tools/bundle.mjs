@@ -2,7 +2,7 @@
 // strict Content-Security-Policy whose script hashes match exactly what was inlined.
 // usage: node tools/bundle.mjs [outDir=.]
 // Reads web/*.{html,css,js}, web/config.json (public values only), build/sim.wasm, build/ai.wasm.
-// Copies sw.js, manifest.webmanifest, favicon.ico and icons/ next to index.html.
+// Copies sw.js, manifest.webmanifest, favicon.ico, icons/ and vendor/ next to index.html.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -37,7 +37,7 @@ const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .map(m => `'sha256-${crypto.createHash('sha256').update(m[1], 'utf8').digest('base64')}'`);
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/ ${hashes.join(' ')}`,
+  `script-src 'self' 'wasm-unsafe-eval' ${hashes.join(' ')}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https://fonts.gstatic.com",
@@ -56,5 +56,8 @@ html = html.replace('<html lang="en">\n', `<html lang="en">\n<!-- SLIVER build $
 fs.mkdirSync(path.join(out, 'icons'), { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), html);
 for (const f of ['sw.js', 'manifest.webmanifest', 'favicon.ico']) fs.copyFileSync(web(f), path.join(out, f));
-for (const f of fs.readdirSync(web('icons'))) fs.copyFileSync(path.join(web('icons'), f), path.join(out, 'icons', f));
+for (const dir of ['icons', 'vendor']) {
+  fs.mkdirSync(path.join(out, dir), { recursive: true });
+  for (const f of fs.readdirSync(web(dir))) fs.copyFileSync(path.join(web(dir), f), path.join(out, dir, f));
+}
 console.log(`built ${path.relative(root, out)}/index.html: ${(html.length / 1024).toFixed(0)} KB, ${hashes.length} scripts hashed`);

@@ -22,9 +22,10 @@
   const URL_ = String(CFG.SUPABASE_URL || '').trim().replace(/\/+$/, '');
   const KEY = String(CFG.SUPABASE_ANON_KEY || '').trim();
   const CONFIGURED = /^https:\/\/[^/]+$/.test(URL_) && KEY.length > 20;
-  // supabase-js v2, exact version (released 2026-11-19), served by jsDelivr from npm, with Subresource Integrity.
+  // supabase-js v2, exact version (released 2026-11-19), copied from the npm package into vendor/ and served from this
+  // site, so no third-party server can change it. Subresource Integrity still checks every byte.
   const SB_VERSION = '2.119.2';
-  const SB_SRC = `https://cdn.jsdelivr.net/npm/@supabase/supabase-js@${SB_VERSION}/dist/umd/supabase.js`;
+  const SB_SRC = `./vendor/supabase-js-${SB_VERSION}.js`;
   const SB_SRI = 'sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ';
   const SAVE_KEY = 'sliver.save';          // same key ui.js always used, so existing local progress is kept
   const META_KEY = 'sliver.cloud';         // { owner: userId|null, dirty: bool }
