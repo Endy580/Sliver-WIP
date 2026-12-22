@@ -3,6 +3,6 @@
 *.pem
 *.key
 secrets*
-node_modules/
+node_modules
 engine/sim/target/
 build/
