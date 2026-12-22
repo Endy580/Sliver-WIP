@@ -5,8 +5,10 @@
 -- "Inactive" means ALL of these are older than 3 months 15 days:
 --   * when the account was created
 --   * the last sign-in
---   * the last cloud save (the game saves whenever a signed-in player plays,
---     so a player who stays signed in for months still counts as active)
+--   * the last cloud save (the game saves whenever a signed-in player plays)
+--   * the last time any of their sign-in sessions was used or refreshed
+--     (so a player who stays signed in for months still counts as active)
+-- If any one of those is recent, the account is kept.
 -- Deleting the auth user also deletes their save (saves.user_id ... on delete cascade).
 --
 -- Runs every day at 08:00 UTC (3 AM Eastern) with Supabase Cron (pg_cron).
@@ -27,13 +29,20 @@ revoke all on private.cleanup_log from public, anon, authenticated;
 
 -- Accounts that would be deleted right now (for checking before or after).
 create or replace view private.inactive_accounts as
-select u.id,
-       u.email,
-       greatest(u.created_at, coalesce(u.last_sign_in_at, u.created_at), coalesce(s.updated_at, u.created_at)) as last_active
-from auth.users u
-left join public.saves s on s.user_id = u.id
-where greatest(u.created_at, coalesce(u.last_sign_in_at, u.created_at), coalesce(s.updated_at, u.created_at))
-      < now() - interval '3 months 15 days';
+with activity as (
+  select u.id,
+         u.email,
+         greatest(
+           u.created_at,
+           coalesce(u.last_sign_in_at, u.created_at),
+           coalesce((select s.updated_at from public.saves s where s.user_id = u.id), u.created_at),
+           coalesce((select max(greatest(se.updated_at, se.created_at)) from auth.sessions se where se.user_id = u.id), u.created_at)
+         ) as last_active
+  from auth.users u
+)
+select id, email, last_active
+from activity
+where last_active < now() - interval '3 months 15 days';
 revoke all on private.inactive_accounts from public, anon, authenticated;
 
 create or replace function private.delete_inactive_accounts(max_rows integer default 500)
