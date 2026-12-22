@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SLIVER preview</title>
-<meta name="claude:search" content="SLIVER is an original browser game for practicing dodging skillshots: you play a small lane creep at one HP and must avoid projectiles thrown by hooded Harvesters so you don't get last-hit. It has a survival mode, element and single-projectile drills, unlockable creatures earned through dodge achievements, and a results screen that ranks which projectiles you dodge worst. Settings cover aim indicators, key rebinding, Flash cooldown, volume and reduced motion.">
+<title>Skillshot: Dodge Trainer</title>
+<meta name="claude:search" content="Skillshot is an original browser game for practicing dodging skillshots: you play a small lane creep at one HP and must avoid projectiles thrown by hooded Harvesters so you don't get last-hit. It has a survival mode, element and single-projectile drills, unlockable creatures earned through dodge achievements, and a results screen that ranks which projectiles you dodge worst. Settings cover aim indicators, key rebinding, Flash cooldown, volume and reduced motion.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@
   <!-- Title -->
   <section class="screen" id="sTitle">
     <div class="title-wrap">
-      <div class="logo big">SLIV<b>E</b>R</div>
+      <div class="logo big">SKILLSH<b>O</b>T</div>
       <div class="tagline"><span class="hpdemo"></span>One HP. Three creeps. Don't get last-hit.</div>
       <button class="press" id="tStart">Click or press any key</button>
     </div>
@@ -55,7 +55,7 @@
   <section class="screen hidden" id="sMenu">
     <div class="menu-grid">
       <div class="menu-left">
-        <div class="logo">SLIV<b>E</b>R</div>
+        <div class="logo">SKILLSH<b>O</b>T</div>
         <div class="tagline small"><span class="hpdemo"></span>Don't get last-hit.</div>
         <nav class="menu" aria-label="Main menu">
           <button class="mbtn primary" data-go="play" id="mPlay"><span class="k">01</span>Play Survival<small id="mPlaySub">Endless waves. 3 creeps. Climb the multiplier.</small></button>
@@ -170,7 +170,7 @@
       </div>
       <div class="set-card hidden" id="accOff">
         <h3>Cloud save is off</h3>
-        <p class="hint">This copy of SLIVER saves your progress in this browser only. Cloud sync turns on once the site is connected to its save server.</p>
+        <p class="hint">This copy of Skillshot saves your progress in this browser only. Cloud sync turns on once the site is connected to its save server.</p>
       </div>
     </div>
   </section>
@@ -227,8 +227,8 @@
 
   <!-- Shown instead of the game on phones/tablets, or when the browser can't run WebAssembly -->
   <section class="screen hidden" id="sDesktopOnly" role="alert">
-    <div class="logo">SLIV<b>E</b>R</div>
-    <div class="msg" id="doMsg">SLIVER is a desktop game. Open it on a computer with a mouse.</div>
+    <div class="logo">SKILLSH<b>O</b>T</div>
+    <div class="msg" id="doMsg">Skillshot is a desktop game. Open it on a computer with a mouse.</div>
     <p class="hint" id="doHint">It plays in Chrome, Edge, Firefox and Safari. You move with right-click, so you need a mouse or trackpad.</p>
   </section>
 

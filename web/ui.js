@@ -878,8 +878,8 @@
   }
   function showBlocked(why) {
     if (why === 'wasm') {
-      $('#doMsg').textContent = "This browser can't run SLIVER's game engine.";
-      $('#doHint').textContent = 'SLIVER needs WebAssembly, which is missing or switched off here (for example by Lockdown Mode or a work security policy). Try an up-to-date Chrome, Edge, Firefox or Safari.';
+      $('#doMsg').textContent = "This browser can't run Skillshot's game engine.";
+      $('#doHint').textContent = 'Skillshot needs WebAssembly, which is missing or switched off here (for example by Lockdown Mode or a work security policy). Try an up-to-date Chrome, Edge, Firefox or Safari.';
     }
     for (const sel of Object.values(SCREENS)) $(sel).classList.add('hidden');
     $('#sDesktopOnly').classList.remove('hidden');

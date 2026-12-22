@@ -1,6 +1,6 @@
 {
-  "name": "SLIVER",
-  "short_name": "SLIVER",
+  "name": "Skillshot: Dodge Trainer",
+  "short_name": "Skillshot",
   "description": "Dodge skillshots as a 1-HP lane creep.",
   "start_url": "./",
   "scope": "./",

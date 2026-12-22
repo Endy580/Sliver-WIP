@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2 (2026-12-22)
+- Renamed to Skillshot (page and app title: Skillshot: Dodge Trainer). Internal ids and the save key stay `sliver`, so progress carries over.
+- Cloud saves switched on (Supabase); supabase-js is served from this site instead of a CDN.
+
 ## 0.8.1 (2026-12-21)
 - Source rebuilt after the original was lost: readable Rust sim, C++ aim AI and Java data compiler. Differential
   fuzzing (millions of sim steps, 200,000 aims) shows they match the shipped 0.8.0 engine bit for bit.

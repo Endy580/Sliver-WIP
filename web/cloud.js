@@ -386,7 +386,7 @@
     },
     flush() { return meta.dirty && sb && user ? pushNow() : Promise.resolve(); },
     async signIn(kind, email) {
-      if (!sb) return { ok: false, error: 'Cloud sync is not set up for this copy of SLIVER yet.' };
+      if (!sb) return { ok: false, error: 'Cloud sync is not set up for this copy of Skillshot yet.' };
       const back = location.origin + location.pathname;
       try {
         if (kind === 'google') {

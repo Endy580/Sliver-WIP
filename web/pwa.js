@@ -54,7 +54,7 @@
     const st = document.createElement('style'); st.textContent = css; head.appendChild(st);
     toast = document.createElement('div'); toast.className = 'sv-upd'; toast.id = 'svUpdate'; toast.setAttribute('role', 'status');
     const dot = document.createElement('span'); dot.className = 'dot';
-    const t = document.createElement('span'); t.textContent = 'New version of SLIVER';
+    const t = document.createElement('span'); t.textContent = 'New version of Skillshot';
     const go = document.createElement('button'); go.className = 'go'; go.id = 'svReload'; go.textContent = 'Reload';
     const x = document.createElement('button'); x.className = 'x'; x.setAttribute('aria-label', 'Later'); x.textContent = '✕';
     toast.append(dot, t, go, x); document.body.appendChild(toast);

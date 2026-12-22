@@ -1,6 +1,6 @@
-# SLIVER
+# Skillshot: Dodge Trainer
 
-Dodge League-style skillshots as a 1-HP lane creep. Original game, original art.
+Dodge League-style skillshots as a 1-HP lane creep. Original game, original art. (Code name: SLIVER.)
 
 Play: https://endy580.github.io/Sliver-WIP/
 

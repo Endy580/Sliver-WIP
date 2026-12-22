@@ -1131,7 +1131,7 @@ async function init(cv){
   canvas=cv;ctx=cv.getContext('2d');
   if(!inited){
     if(typeof WebAssembly!=='object'||!WebAssembly||typeof WebAssembly.instantiate!=='function')
-      throw new Error('SLIVER needs WebAssembly, which this browser does not provide.');
+      throw new Error('Skillshot needs WebAssembly, which this browser does not provide.');
     const [sb,ab]=await Promise.all([wasmBytes('sim'),wasmBytes('ai')]);
     E=(await WebAssembly.instantiate(sb,{})).instance.exports;
     AI=(await WebAssembly.instantiate(ab,{})).instance.exports;
