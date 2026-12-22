@@ -32,6 +32,7 @@
   const add = (tag, attrs) => { const el = document.createElement(tag); for (const k in attrs) el.setAttribute(k, attrs[k]); head.appendChild(el); };
   add('link', { rel: 'manifest', href: 'manifest.webmanifest' });
   add('link', { rel: 'apple-touch-icon', href: 'icons/apple-touch-icon.png' });
+  add('link', { rel: 'icon', sizes: '16x16 32x32 48x48', href: 'favicon.ico' }); // hand-tuned small sizes
   add('link', { rel: 'icon', type: 'image/png', sizes: '192x192', href: 'icons/icon-192.png' });
   if (!document.querySelector('meta[name="theme-color"]')) add('meta', { name: 'theme-color', content: '#0b1020' });
 

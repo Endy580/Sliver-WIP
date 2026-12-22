@@ -1,9 +1,10 @@
 // SLIVER service worker: lets the game load offline after one visit.
 // Same-origin GET requests only. Pages: network first, cache as fallback. Everything else: cache first.
 // Requests to other origins (Supabase, the supabase-js CDN) are never touched or cached.
-const CACHE = 'sliver-v0.8.2'; // internal id stays 'sliver'
+const CACHE = 'sliver-v0.8.3'; // internal id stays 'sliver'
 const CORE = ['./', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
+  './icons/icon-maskable-512.png', './brand/skillshot-wordmark.svg', './favicon.ico'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));

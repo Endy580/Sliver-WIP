@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="Skillshot icon, 16 px">
+<title>Skillshot icon, 16 px</title>
+<rect width="16" height="16" rx="3" fill="#141d3f"/>
+<circle cx="8" cy="8" r="5.25" fill="none" stroke="#19d3f3" stroke-width="3.5"/>
+<g fill="#141d3f"><rect x="7" y="0" width="2" height="5"/><rect x="7" y="11" width="2" height="5"/><rect x="0" y="7" width="5" height="2"/><rect x="11" y="7" width="5" height="2"/></g>
+</svg>

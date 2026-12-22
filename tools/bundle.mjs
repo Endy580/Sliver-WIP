@@ -2,7 +2,7 @@
 // strict Content-Security-Policy whose script hashes match exactly what was inlined.
 // usage: node tools/bundle.mjs [outDir=.]
 // Reads web/*.{html,css,js}, web/config.json (public values only), build/sim.wasm, build/ai.wasm.
-// Copies sw.js, manifest.webmanifest, favicon.ico, icons/ and vendor/ next to index.html.
+// Copies sw.js, manifest.webmanifest, favicon.ico, icons/, vendor/ and brand/ next to index.html.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -56,7 +56,7 @@ html = html.replace('<html lang="en">\n', `<html lang="en">\n<!-- SLIVER build $
 fs.mkdirSync(path.join(out, 'icons'), { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), html);
 for (const f of ['sw.js', 'manifest.webmanifest', 'favicon.ico']) fs.copyFileSync(web(f), path.join(out, f));
-for (const dir of ['icons', 'vendor']) {
+for (const dir of ['icons', 'vendor', 'brand']) {
   fs.mkdirSync(path.join(out, dir), { recursive: true });
   for (const f of fs.readdirSync(web(dir))) fs.copyFileSync(path.join(web(dir), f), path.join(out, dir, f));
 }

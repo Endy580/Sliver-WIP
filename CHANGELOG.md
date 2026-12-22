@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.3 (2026-12-22)
+- New Skillshot logo: outlined SVG wordmark with a cyan crosshair O on the title, menu and desktop-only screens.
+- New app icons (regular and maskable), favicon and apple-touch icon. Full logo kit with sources in `brand/`.
+
 ## 0.8.2 (2026-12-22)
 - Renamed to Skillshot (page and app title: Skillshot: Dodge Trainer). Internal ids and the save key stay `sliver`, so progress carries over.
 - Cloud saves switched on (Supabase); supabase-js is served from this site instead of a CDN.

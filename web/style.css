@@ -26,6 +26,10 @@ body.playing .toasts{top:100px}
 .logo b{color:var(--accent);font-weight:400}
 .logo.big{font-size:min(22vw,190px);letter-spacing:6px;text-shadow:7px 7px 0 #000,0 0 50px rgba(255,51,72,.5)}
 .logo.mid{font-size:52px}
+.brand{display:block;margin:0;height:auto;max-width:100%;user-select:none;-webkit-user-drag:none}
+.brand img{display:block;width:100%;height:auto}
+.brand.big{width:min(80vw,760px);filter:drop-shadow(0 0 60px rgba(25,211,243,.18))}
+.brand.menu{width:min(100%,380px);margin-left:-6px}
 .tagline{color:var(--mute);font-size:22px;letter-spacing:1.5px;text-transform:uppercase;margin-top:10px;display:flex;align-items:center;gap:10px}
 .tagline.small{font-size:17px;margin:6px 0 22px}
 .hpdemo{display:inline-block;width:52px;height:10px;border:1.5px solid #000;background:#141823;position:relative;transform:skewX(-12deg);box-shadow:0 0 0 1px #3a4560;flex:none}
@@ -357,7 +361,7 @@ body.hitflash #app:after{content:"";position:absolute;inset:0;z-index:3;pointer-
 
 /* Phones / tablets: SLIVER is desktop-only. One full-screen notice in the game's style. */
 #sDesktopOnly{z-index:40;align-items:center;justify-content:center;text-align:center;gap:18px;padding:24px max(24px,env(safe-area-inset-right)) 24px max(24px,env(safe-area-inset-left))}
-#sDesktopOnly .logo{font-size:min(18vw,110px);text-shadow:5px 5px 0 #000,0 0 40px rgba(255,51,72,.5)}
+#sDesktopOnly .brand{width:min(84vw,520px)}
 #sDesktopOnly .msg{font:400 min(7vw,34px)/1.15 var(--display);letter-spacing:1.5px;color:#fff;text-shadow:3px 3px 0 #000;max-width:560px;transform:skewX(-6deg)}
 #sDesktopOnly .hint{max-width:460px;font-size:16px}
 
