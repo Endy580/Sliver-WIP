@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.8.3 (2026-12-22)
+- Accounts inactive for 3½ months are deleted automatically by a daily Supabase job (`supabase/inactive-account-cleanup.sql`). Privacy page says so.
+- Privacy policy page (`privacy.html`), linked from the title screen.
 - New Skillshot logo: outlined SVG wordmark with a cyan crosshair O on the title, menu and desktop-only screens.
 - New app icons (regular and maskable), favicon and apple-touch icon. Full logo kit with sources in `brand/`.
 
