@@ -76,6 +76,7 @@ body.playing .toasts{top:100px}
 @keyframes pulse{50%{opacity:.35}}
 .reduced .press{animation:none}
 .title-foot{position:absolute;bottom:18px;left:0;right:0;color:var(--dim);font-size:14px;letter-spacing:.5px}
+.title-foot a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
 /* menu */
 #sMenu{justify-content:center;background:linear-gradient(90deg,rgba(5,7,13,.92) 0%,rgba(5,7,13,.65) 45%,rgba(5,7,13,.2) 100%)}
