@@ -55,7 +55,7 @@ html = html.replace('<html lang="en">\n', `<html lang="en">\n<!-- SLIVER build $
 
 fs.mkdirSync(path.join(out, 'icons'), { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), html);
-for (const f of ['sw.js', 'manifest.webmanifest', 'favicon.ico']) fs.copyFileSync(web(f), path.join(out, f));
+for (const f of ['sw.js', 'manifest.webmanifest', 'favicon.ico', 'privacy.html']) fs.copyFileSync(web(f), path.join(out, f));
 for (const dir of ['icons', 'vendor', 'brand']) {
   fs.mkdirSync(path.join(out, dir), { recursive: true });
   for (const f of fs.readdirSync(web(dir))) fs.copyFileSync(path.join(web(dir), f), path.join(out, dir, f));
